@@ -1,0 +1,2406 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   BOX Mechanical Typewriter — Chrome 61 Compatible Tactile 3D Design System
+   Uses explicit hex/rgba colors, physical box properties, margin-based flex
+   baselines, and hardware-accelerated transforms for smooth 60fps carriage.
+   ========================================================================== */
+
+:root {
+  --app-height: 100vh;
+  --lamp-x: 160px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  height: var(--app-height, 100vh);
+  overflow: hidden;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  background-color: #121014;
+}
+
+button {
+  font-family: inherit;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+  padding: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+button:focus {
+  outline: 2px solid rgba(212, 160, 178, 0.7);
+  outline-offset: 2px;
+}
+
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ==========================================================================
+   Responsive Root Shell (Mobile Edge-to-Edge / Desktop Studio Desk)
+   ========================================================================== */
+
+.tw-app-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  height: var(--app-height, 100vh);
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: center;
+  background: radial-gradient(circle at 65% 32%, #2b232a 0%, #171319 52%, #0e0c10 100%);
+  overflow: hidden;
+}
+
+.tw-viewport-night {
+  background: radial-gradient(circle at 62% 38%, #241b20 0%, #100d12 58%, #08070a 100%);
+}
+
+.tw-desktop-sidebar {
+  display: none;
+}
+
+.tw-device-stage {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.tw-device-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0e0c10;
+}
+
+@media (min-width: 960px) {
+  .tw-app-viewport {
+    justify-content: flex-start;
+  }
+
+  .tw-desktop-sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 320px;
+    flex: 0 0 320px;
+    height: 100%;
+    padding: 26px 22px 22px 24px;
+    background: rgba(20, 17, 22, 0.94);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    color: #eee5eb;
+    overflow: hidden;
+  }
+
+  .tw-device-stage {
+    padding: 24px 36px;
+  }
+
+  .tw-device-frame {
+    width: 420px;
+    max-width: 100%;
+    height: 820px;
+    max-height: calc(100vh - 48px);
+    border-radius: 44px;
+    border: 6px solid #262129;
+    box-shadow:
+      0 32px 72px rgba(0, 0, 0, 0.65),
+      0 10px 24px rgba(0, 0, 0, 0.48),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* ==========================================================================
+   Desktop Sidebar Controls
+   ========================================================================== */
+
+.tw-desk-brand-block {
+  margin-bottom: 18px;
+}
+
+.tw-desk-logo {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #f7ecf2;
+}
+
+.tw-desk-tagline {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #9e8f9a;
+}
+
+.tw-desk-new-btn {
+  width: 100%;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f3e4ec 0%, #dfc8d5 100%);
+  color: #21191f;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: transform 140ms ease, opacity 140ms ease;
+  margin-bottom: 12px;
+}
+
+.tw-desk-new-btn > span {
+  margin-left: 7px;
+}
+
+.tw-desk-new-btn:active {
+  transform: scale(0.98);
+}
+
+.tw-desk-quick-row {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 18px;
+}
+
+.tw-desk-quick-row > * + * {
+  margin-left: 8px;
+}
+
+.tw-desk-chip-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #c9bcc5;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.tw-desk-chip-btn > span {
+  margin-left: 6px;
+}
+
+.tw-desk-chip-active {
+  background: rgba(242, 184, 146, 0.16);
+  border-color: rgba(242, 184, 146, 0.42);
+  color: #f9d4be;
+}
+
+.tw-desk-group {
+  margin-bottom: 16px;
+}
+
+.tw-desk-group-label {
+  font-size: 11px;
+  color: #8f808b;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+
+.tw-desk-font-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -3px;
+}
+
+.tw-desk-font-item {
+  width: calc(50% - 6px);
+  margin: 3px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: #dcd0d8;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  white-space: nowrap;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.tw-desk-font-item-active {
+  background: rgba(236, 212, 224, 0.16);
+  border-color: rgba(236, 212, 224, 0.48);
+  color: #fff6fa;
+}
+
+.tw-desk-font-tag {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 10px;
+  color: #9e8f9a;
+}
+
+.tw-desk-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.tw-desk-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  margin-right: 8px;
+  margin-bottom: 4px;
+  transition: transform 140ms ease, border-color 140ms ease;
+}
+
+.tw-desk-ink-swatch {
+  width: 24px;
+  height: 24px;
+}
+
+.tw-desk-swatch-active {
+  border-color: #ffffff;
+  transform: scale(1.12);
+}
+
+.tw-desk-sound-pills {
+  display: flex;
+  flex-direction: row;
+}
+
+.tw-desk-sound-pills > * + * {
+  margin-left: 6px;
+}
+
+.tw-desk-sound-btn {
+  flex: 1 1 0;
+  height: 30px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #c7bac3;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.tw-desk-sound-active {
+  background: rgba(236, 212, 224, 0.16);
+  border-color: rgba(236, 212, 224, 0.48);
+  color: #ffffff;
+}
+
+.tw-desk-notes-group {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tw-desk-notes-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tw-desk-note-row {
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  padding: 2px 4px 2px 8px;
+  margin-bottom: 4px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tw-desk-note-active {
+  background: rgba(236, 212, 224, 0.14);
+}
+
+.tw-desk-note-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+  padding: 7px 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tw-desk-note-title {
+  font-size: 12px;
+  color: #ebe0e7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tw-desk-note-count {
+  font-size: 10px;
+  color: #8f808b;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tw-desk-note-del {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7d6f79;
+  border-radius: 6px;
+}
+
+.tw-desk-note-del:hover {
+  color: #f4a4b4;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.tw-desk-studio-link {
+  margin-top: 10px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cfc1cb;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tw-desk-studio-link > span {
+  margin-left: 6px;
+}
+
+/* ==========================================================================
+   Synced Procedural Physical Paper Texture (Shared across Home, Studio & Editor)
+   ========================================================================== */
+
+.tw-paper-synced-tex {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-repeat: repeat;
+  background-size: 312px 312px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tw-paper-lighting-wash {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(38, 18, 30, 0.03) 0%,
+    rgba(0, 0, 0, 0) 20%,
+    rgba(0, 0, 0, 0) 80%,
+    rgba(24, 14, 20, 0.04) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   Screen 1: BOX Home Screen (1:1 Match to Video 00:00–00:01)
+   ========================================================================== */
+
+.tw-home-sheet {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 24px;
+  padding-top: calc(24px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
+  padding-bottom: 0;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tw-home-header {
+  position: relative;
+  z-index: 3;
+  padding: 8px 26px 0;
+}
+
+.tw-brand-wordmark {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.tw-brand-o-wrap {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+}
+
+.tw-brand-macron {
+  position: absolute;
+  top: -4px;
+  left: 2px;
+  right: 3px;
+  height: 1.8px;
+  background: currentColor;
+  border-radius: 1px;
+}
+
+.tw-home-subtitle {
+  margin: 10px 0 0;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.tw-home-notes {
+  position: relative;
+  z-index: 3;
+  padding: 18px 26px 0;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tw-notes-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.tw-note-row {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(46, 34, 42, 0.1);
+  padding: 4px 0;
+}
+
+.tw-note-open-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 46px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+  padding: 6px 8px 6px 0;
+}
+
+.tw-note-headline {
+  font-family: "Courier New", Courier, "Songti SC", "PingFang SC", monospace;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tw-note-meta {
+  margin-top: 3px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tw-note-delete-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.65;
+  flex-shrink: 0;
+}
+
+.tw-note-delete-btn:active {
+  opacity: 1;
+}
+
+.tw-home-center-stage {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: auto;
+  margin-bottom: 42px;
+}
+
+.tw-new-page-plus {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease;
+}
+
+.tw-new-page-plus:hover {
+  background-color: rgba(46, 34, 42, 0.06);
+}
+
+.tw-new-page-plus:active {
+  transform: scale(0.9);
+}
+
+.tw-home-hint {
+  margin: 18px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  opacity: 0.78;
+}
+
+.tw-bottom-nav {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 8px 24px 12px;
+  padding-bottom: calc(12px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+  background: rgba(24, 14, 20, 0.045);
+  border-top: 1px solid rgba(46, 34, 42, 0.08);
+  transition: background-color 240ms ease;
+}
+
+.tw-nav-tab {
+  min-width: 76px;
+  min-height: 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.tw-nav-tab > span {
+  margin-top: 4px;
+}
+
+.tw-nav-tab-active {
+  font-weight: 700;
+}
+
+.tw-nav-tab:active {
+  transform: scale(0.95);
+}
+
+/* ==========================================================================
+   Hero 3D Mechanical Typewriter Rail, Sliding Carriage & T-Striker
+   ========================================================================== */
+
+.tw-rail-assembly {
+  position: relative;
+  width: 100%;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  z-index: 12;
+  cursor: text;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tw-rail-shadow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 16px;
+  margin-top: 2px;
+  background: linear-gradient(180deg, rgba(16, 10, 14, 0.36) 0%, rgba(16, 10, 14, 0) 100%);
+  pointer-events: none;
+}
+
+.tw-rail-rod {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  background: linear-gradient(
+    180deg,
+    #6a636b 0%,
+    #3d383f 22%,
+    #1c181e 56%,
+    #0a080b 84%,
+    #2b262d 100%
+  );
+  box-shadow:
+    0 3px 6px rgba(18, 12, 16, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  overflow: hidden;
+}
+
+.tw-rail-rod-night {
+  background: linear-gradient(
+    180deg,
+    #4e454b 0%,
+    #252026 28%,
+    #100d12 65%,
+    #060507 100%
+  );
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 214, 194, 0.28);
+}
+
+.tw-rail-specular {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 1.5px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+}
+
+.tw-rail-groove {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.tw-rail-clamp {
+  position: absolute;
+  top: 50%;
+  margin-top: -10px;
+  width: 14px;
+  height: 20px;
+  z-index: 3;
+  background: linear-gradient(180deg, #564f57 0%, #242026 52%, #0e0c10 100%);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tw-rail-clamp-left {
+  left: 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.tw-rail-clamp-right {
+  right: 0;
+  border-radius: 4px 0 0 4px;
+}
+
+.tw-rail-rivet {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #141116;
+  box-shadow: 0 0.5px 0 rgba(255, 255, 255, 0.26);
+}
+
+/* Sliding 1:1 Glazed Porcelain Ceramic Carriage Shuttle (Image 3) */
+.tw-carriage-wrap {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 32px;
+  z-index: 6;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.tw-carriage-body {
+  position: relative;
+  width: 100%;
+  height: 32px;
+  border-radius: 16px;
+  border-width: 1px;
+  border-style: solid;
+  display: flex;
+  align-items: center;
+  padding-left: 14px;
+  overflow: hidden;
+  transition: background 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+}
+
+.tw-carriage-sheen {
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  top: 2px;
+  height: 9px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+.tw-carriage-dots {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+}
+
+.tw-carriage-dot {
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 50%;
+  margin-right: 5.5px;
+  background: #2b2329;
+  box-shadow: inset 0 1.2px 1.5px rgba(0, 0, 0, 0.56), 0 0.8px 0 rgba(255, 255, 255, 0.72);
+  transition: background-color 260ms ease, box-shadow 260ms ease;
+}
+
+.tw-carriage-dot-glow {
+  background: #ffd1b3;
+  box-shadow: 0 0 6px rgba(255, 190, 146, 0.9), 0 0 2px #fff2e6;
+}
+
+/* 1:1 Image 3 Flush Slim Dark Aperture Slot Seated Directly Into Top Rim of Ceramic Pill */
+.tw-striker-slot {
+  position: absolute;
+  left: 50%;
+  top: -1.5px;
+  width: 18px;
+  height: 3.5px;
+  margin-left: -9px;
+  border-radius: 2px;
+  z-index: 7;
+  background: linear-gradient(180deg, #19161b 0%, #37323a 52%, #0e0c10 100%);
+  box-shadow:
+    0 1px 2px rgba(20, 14, 18, 0.35),
+    inset 0 0.6px 0 rgba(255, 255, 255, 0.36);
+  pointer-events: none;
+}
+
+.tw-striker-slot-night {
+  background: linear-gradient(180deg, #120f14 0%, #2c262e 55%, #070608 100%);
+  box-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.7),
+    inset 0 0.6px 0 rgba(255, 212, 188, 0.35);
+}
+
+/* Miniature glowing flashlight lens sitting cleanly inside top bevel in Night Lamp mode */
+.tw-carriage-lamp-lens {
+  position: absolute;
+  left: 50%;
+  top: -5px;
+  width: 28px;
+  height: 5px;
+  margin-left: -14px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #fff6ed 0%, #f5be96 58%, rgba(245, 185, 146, 0) 100%);
+  box-shadow: 0 -3px 14px rgba(255, 206, 172, 0.92);
+  z-index: 4;
+}
+
+/* 1:1 Image 3 Translucent Frosted-Glass Stem + Glossy Black-Chrome T-Head */
+.tw-striker {
+  position: absolute;
+  left: 50%;
+  top: -21px;
+  width: 18px;
+  height: 22px;
+  margin-left: -9px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.tw-striker-head {
+  width: 16px;
+  height: 4px;
+  border-radius: 1.5px;
+  background: linear-gradient(180deg, #322d36 0%, #110e13 62%, #3a343d 100%);
+  box-shadow:
+    0 1.5px 3px rgba(18, 12, 16, 0.36),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.82),
+    inset 0 0.8px 0 rgba(255, 255, 255, 0.34);
+}
+
+.tw-striker-glass-stem {
+  width: 4.5px;
+  height: 18px;
+  background: linear-gradient(
+    90deg,
+    rgba(96, 82, 108, 0.28) 0%,
+    rgba(255, 255, 255, 0.78) 26%,
+    rgba(164, 150, 176, 0.36) 54%,
+    rgba(255, 255, 255, 0.56) 80%,
+    rgba(82, 70, 94, 0.28) 100%
+  );
+  border-left: 0.6px solid rgba(255, 255, 255, 0.52);
+  border-right: 0.6px solid rgba(74, 62, 84, 0.26);
+  box-shadow: 0.8px 0 2px rgba(24, 16, 28, 0.14);
+}
+
+.tw-striker-night .tw-striker-head {
+  background: linear-gradient(180deg, #2d262e 0%, #0a080c 68%, #483d46 100%);
+  box-shadow:
+    0 0 7px rgba(255, 214, 190, 0.45),
+    inset 0 -0.9px 0 rgba(255, 234, 218, 0.75);
+}
+
+.tw-striker-night .tw-striker-glass-stem {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 224, 200, 0.18) 0%,
+    rgba(255, 242, 232, 0.65) 32%,
+    rgba(196, 166, 152, 0.24) 64%,
+    rgba(255, 234, 218, 0.42) 100%
+  );
+  border-left-color: rgba(255, 236, 220, 0.42);
+  border-right-color: rgba(255, 214, 188, 0.22);
+}
+
+@keyframes strikerPunch {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  32% {
+    transform: translate3d(0, -7px, 0);
+  }
+  70% {
+    transform: translate3d(0, 1px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.striker-punch {
+  animation: strikerPunch 105ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tw-strike-impact {
+  position: absolute;
+  left: 50%;
+  top: -28px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(35, 24, 32, 0.32) 0%, rgba(35, 24, 32, 0) 72%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes impactFlash {
+  0% {
+    opacity: 0.92;
+    transform: scale(0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+.impact-flash {
+  animation: impactFlash 140ms ease-out;
+}
+
+/* ==========================================================================
+   Screen 2: Editor Screen (Light + Signature 3D Night Lamp Volumetric Beam)
+   ========================================================================== */
+
+.tw-editor-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #0e0c10;
+  color: #f0e6ec;
+  overflow: hidden;
+  padding-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+}
+
+.tw-editor-topbar {
+  height: 44px;
+  flex: 0 0 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  background: #0e0c10;
+  color: #ded3da;
+  z-index: 15;
+}
+
+.tw-capsule-safe-spacer {
+  width: 108px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+/* Lower sub-bar for char counter + share/Live button so it NEVER overlaps mini-app capsule */
+.tw-editor-subbar {
+  height: 32px;
+  flex: 0 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 14px 4px;
+  background: #0e0c10;
+  z-index: 15;
+}
+
+.tw-topbar-icon-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  color: #dfd4db;
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.tw-topbar-icon-btn:active {
+  opacity: 0.65;
+  transform: scale(0.92);
+}
+
+.tw-char-counter {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  color: #a99ca5;
+  margin-right: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tw-subbar-share-btn {
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f2e8ee;
+  font-size: 11.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  transition: background-color 140ms ease, transform 120ms ease;
+}
+
+.tw-subbar-share-btn > span {
+  margin-left: 5px;
+}
+
+.tw-subbar-share-btn:active {
+  transform: scale(0.95);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Real Three.js 3D Z-Axis Curved Paper Stage (NO CSS border-radius!) */
+.tw-paper-stage-3d {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #0e0c10;
+  cursor: text;
+  touch-action: manipulation;
+}
+
+.tw-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tw-paper-stage-night {
+  background: #09070b;
+}
+
+.tw-paper-3d-canvas {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.tw-paper-jolt {
+  transform: translate3d(0, -0.8px, 0);
+}
+
+/* ==========================================================================
+   Wider, Shorter Volumetric Flashlight Conical Beam + Turn-On Ignition
+   Soft feathered SVG cone originating cleanly from the carriage lens (--lamp-x)
+   ========================================================================== */
+
+.tw-flashlight-stage {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  mix-blend-mode: screen;
+  transition: opacity 280ms ease;
+  overflow: hidden;
+}
+
+.tw-flashlight-on {
+  opacity: 0.52;
+}
+
+.tw-flashlight-rig {
+  position: absolute;
+  left: 0;
+  bottom: 54px;
+  width: 540px;
+  height: 262px;
+  margin-left: -270px;
+  transform: translate3d(var(--lamp-x, 160px), 0, 0);
+  transform-origin: 50% 98%;
+  will-change: transform, opacity;
+}
+
+.tw-flashlight-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 98%;
+}
+
+@keyframes lampIgnite {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.32) scaleY(0.12);
+  }
+  26% {
+    opacity: 0.92;
+    transform: scaleX(0.76) scaleY(0.84);
+  }
+  42% {
+    opacity: 0.56;
+    transform: scaleX(0.84) scaleY(0.9);
+  }
+  70% {
+    opacity: 1;
+    transform: scaleX(1.03) scaleY(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1) scaleY(1);
+  }
+}
+
+.tw-flashlight-ignite .tw-flashlight-svg {
+  animation: lampIgnite 460ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Soft dark nocturnal corner vignette so edges stay moody while wide/short flashlight cone pops */
+.tw-lamp-vignette {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background:
+    radial-gradient(ellipse 92% 76% at 50% 72%, rgba(16, 12, 18, 0) 36%, rgba(8, 6, 11, 0.78) 100%),
+    linear-gradient(180deg, rgba(10, 7, 13, 0.72) 0%, rgba(10, 7, 13, 0.14) 44%, rgba(10, 7, 13, 0) 70%);
+}
+
+/* Paper writing stage spacer (text & caret are fused directly onto 3D canvas) */
+.tw-paper-writing-area {
+  position: relative;
+  z-index: 5;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tw-editor-rail-slot {
+  position: relative;
+  z-index: 12;
+  flex: 0 0 auto;
+}
+
+.tw-paper-lower-apron {
+  height: 44px;
+  flex: 0 0 44px;
+  position: relative;
+  z-index: 4;
+}
+
+/* ==========================================================================
+   Inline Floating Trays & Accessory Toolbar
+   ========================================================================== */
+
+.tw-inline-tray {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border-top: 1px solid rgba(40, 28, 36, 0.12);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  z-index: 16;
+}
+
+.tw-inline-tray-night {
+  border-top-color: rgba(255, 255, 255, 0.09);
+}
+
+.tw-tray-chips {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.tw-tray-chips > * + * {
+  margin-left: 7px;
+}
+
+.tw-tray-chip {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(40, 28, 36, 0.12);
+  font-size: 12.5px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tw-inline-tray-night .tw-tray-chip {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #efe4eb;
+}
+
+.tw-tray-chip-active {
+  background: #271f25 !important;
+  color: #fff6fa !important;
+  border-color: #271f25 !important;
+}
+
+.tw-inline-tray-night .tw-tray-chip-active {
+  background: #f0c2a6 !important;
+  color: #1f171c !important;
+  border-color: #f0c2a6 !important;
+}
+
+.tw-mini-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  display: inline-block;
+}
+
+.tw-tray-emoji-btn {
+  width: 38px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(40, 28, 36, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 110ms ease, background-color 140ms ease;
+}
+
+.tw-tray-emoji-btn:active {
+  transform: scale(0.9);
+}
+
+.tw-inline-tray-night .tw-tray-emoji-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.tw-tray-emoji-glyph {
+  font-size: 20px;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+
+.tw-tray-stamp-btn {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.56);
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.tw-inline-tray-night .tw-tray-stamp-btn {
+  background: rgba(255, 255, 255, 0.09);
+  color: #f1e6ec;
+}
+
+.tw-tray-stamp-sym {
+  font-size: 15px;
+  margin-right: 4px;
+}
+
+.tw-tray-stamp-lbl {
+  font-size: 11px;
+  opacity: 0.84;
+}
+
+/* Accessory bar directly above keyboard */
+.tw-accessory-bar {
+  height: 44px;
+  flex: 0 0 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  border-top: 1px solid rgba(40, 28, 36, 0.1);
+  transition: background-color 260ms ease, color 260ms ease;
+  z-index: 16;
+}
+
+.tw-accessory-bar-night {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.tw-tool-btn {
+  width: 40px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.82;
+  transition: background-color 140ms ease, opacity 140ms ease, transform 120ms ease;
+}
+
+.tw-tool-btn:active {
+  transform: scale(0.92);
+}
+
+.tw-tool-btn-active {
+  opacity: 1;
+  background: rgba(36, 26, 34, 0.12);
+}
+
+.tw-accessory-bar-night .tw-tool-btn-active {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.tw-tool-ink-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+.tw-lamp-toggle-active {
+  opacity: 1;
+  background: rgba(246, 188, 146, 0.24) !important;
+  color: #f8cca8 !important;
+}
+
+/* ==========================================================================
+   1:1 Image 2 Borderless Skeuomorphic Mechanical Typewriter Keyboard
+   Exposed brushed-steel key-lever rods, charcoal silver-ringed keycaps & crimson Backspace
+   ========================================================================== */
+
+.tw-mech-kb {
+  flex: 0 0 auto;
+  padding: 2px 5px 8px;
+  padding-bottom: calc(8px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+  transition: background-color 260ms ease;
+  user-select: none;
+  -webkit-user-select: none;
+  z-index: 16;
+  border: none;
+  box-shadow: none;
+}
+
+.tw-mech-kb-night {
+  border: none;
+  box-shadow: none;
+}
+
+/* Minimal Floating Offline Chinese Pinyin Candidate Strip (no heavy system box) */
+.tw-ime-bar {
+  height: 30px;
+  margin: 0 4px 2px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.tw-ime-bar-night {
+  background: rgba(34, 28, 38, 0.78);
+}
+
+.tw-ime-pinyin-tag {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b1a25;
+  background: rgba(114, 28, 42, 0.12);
+  padding: 1.5px 6px;
+  border-radius: 5px;
+  margin-right: 6px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.tw-ime-bar-night .tw-ime-pinyin-tag {
+  color: #f6caa8;
+  background: rgba(246, 198, 162, 0.16);
+}
+
+.tw-ime-candidates {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  white-space: nowrap;
+}
+
+.tw-ime-candidates > * + * {
+  margin-left: 5px;
+}
+
+.tw-ime-cand-btn {
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.74);
+  color: #242126;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.tw-ime-bar-night .tw-ime-cand-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f3e8ee;
+}
+
+.tw-ime-cand-first {
+  background: #232428 !important;
+  color: #f7f4ee !important;
+  font-weight: 600;
+}
+
+.tw-ime-bar-night .tw-ime-cand-first {
+  background: #f2c3a4 !important;
+  color: #1f171c !important;
+}
+
+.tw-ime-cand-num {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 10px;
+  opacity: 0.62;
+  margin-right: 4px;
+}
+
+.tw-ime-punct-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  white-space: nowrap;
+}
+
+.tw-ime-mode-hint {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #6b6870;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+
+.tw-ime-bar-night .tw-ime-mode-hint {
+  color: #b7a2ac;
+}
+
+.tw-ime-punct-btn {
+  flex: 1 0 26px;
+  height: 24px;
+  border-radius: 5px;
+  font-size: 13.5px;
+  color: #2a272c;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 2px;
+}
+
+.tw-ime-bar-night .tw-ime-punct-btn {
+  color: #ede1e8;
+}
+
+.tw-ime-punct-btn:active {
+  background: rgba(46, 34, 42, 0.12);
+}
+
+/* Exposed Mechanical Steel Lever Stage (Image 2 1:1) */
+.tw-mech-stage {
+  position: relative;
+  padding: 15px 1px 11px;
+}
+
+.tw-mech-levers {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tw-mech-lever-rod {
+  position: absolute;
+  top: 4px;
+  bottom: 24px;
+  width: 4.5px;
+  margin-left: -2.25px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #27292e 0%, #7c818a 42%, #40444b 76%, #1f2125 100%);
+  box-shadow: 2px 4px 4px rgba(18, 20, 24, 0.24);
+}
+
+.tw-mech-lever-slot {
+  position: absolute;
+  top: -3px;
+  left: -1px;
+  width: 6.5px;
+  height: 14px;
+  border-radius: 3.5px;
+  background: linear-gradient(180deg, #121417 0%, #2a2d33 65%, #4a4e56 100%);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.88), 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.tw-mech-space-link {
+  position: absolute;
+  bottom: 1px;
+  width: 5.5px;
+  height: 14px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, #23252a 0%, #7d828c 46%, #2b2e34 100%);
+  box-shadow: 1.5px 3px 4px rgba(18, 20, 24, 0.28);
+}
+
+.tw-mech-space-link-l {
+  left: 34%;
+}
+
+.tw-mech-space-link-r {
+  left: 63%;
+}
+
+.tw-mech-kb-night .tw-mech-lever-rod {
+  background: linear-gradient(90deg, #100e13 0%, #4b4550 45%, #232028 78%, #0c0a0f 100%);
+  box-shadow: 2px 4px 5px rgba(0, 0, 0, 0.65);
+}
+
+.tw-mech-kb-night .tw-mech-lever-slot {
+  background: linear-gradient(180deg, #060508 0%, #1d1a21 70%, #342f39 100%);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.95);
+}
+
+.tw-mech-kb-night .tw-mech-space-link {
+  background: linear-gradient(90deg, #121016 0%, #4e4754 48%, #18151d 100%);
+}
+
+/* 3D Vintage Keycap Rows */
+.tw-vkb-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.tw-vkb-row-bottom {
+  margin-bottom: 0;
+}
+
+.tw-vkb-row-inset {
+  padding: 0 14px;
+}
+
+.tw-vkb-row > * + * {
+  margin-left: 3.5px;
+}
+
+/* 1:1 Image 2 Charcoal-Black Concave Keycap with Double Brushed-Silver Steel Bezel Ring */
+.tw-mkey {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 38px;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    155deg,
+    #e5e8ed 0%,
+    #9ca1a9 26%,
+    #52565e 54%,
+    #b6bbc2 82%,
+    #636870 100%
+  );
+  box-shadow:
+    0 3px 0 #35383e,
+    0 5px 8px rgba(16, 18, 22, 0.38),
+    inset 0 1px 1px rgba(255, 255, 255, 0.88);
+  transition: transform 60ms ease, box-shadow 60ms ease;
+}
+
+.tw-mkey-round {
+  border-radius: 999px;
+  max-width: 38px;
+}
+
+.tw-mkey-pill {
+  border-radius: 20px;
+}
+
+.tw-mkey-dish {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: radial-gradient(circle at 46% 36%, #33353a 0%, #222428 58%, #16181b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 2.5px 4px rgba(0, 0, 0, 0.72),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.15);
+  color: #eeece6;
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: 14.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6);
+}
+
+/* Pressed Mechanical Travel */
+.tw-mkey-down {
+  transform: translate3d(0, 2.8px, 0) scale(0.96);
+  box-shadow:
+    0 0.5px 0 #26282c,
+    0 1.5px 3px rgba(16, 18, 22, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+.tw-mkey-down .tw-mkey-dish {
+  background: radial-gradient(circle at 50% 45%, #27292d 0%, #141619 100%);
+}
+
+/* Modifier, Crimson Backspace, Function & Spacebar Proportions */
+.tw-mkey-mod {
+  flex: 1.5 1 0;
+}
+
+.tw-mkey-toggled .tw-mkey-dish {
+  background: radial-gradient(circle at 44% 34%, #f4efe8 0%, #d2c9bf 100%);
+  color: #1d1a1e;
+  text-shadow: none;
+}
+
+/* Signature Image 2 Deep Burgundy / Crimson Backspace Keycap */
+.tw-mkey-crimson .tw-mkey-dish {
+  background: radial-gradient(circle at 42% 32%, #872332 0%, #5e1420 62%, #3d0b13 100%);
+  border-color: rgba(255, 195, 205, 0.22);
+  color: #f8eaec;
+}
+
+.tw-mkey-crimson.tw-mkey-down .tw-mkey-dish {
+  background: radial-gradient(circle at 50% 45%, #671824 0%, #34080f 100%);
+}
+
+.tw-mkey-fn {
+  flex: 1.32 1 0;
+}
+
+.tw-mkey-fn .tw-mkey-dish {
+  font-size: 12.5px;
+}
+
+.tw-mkey-lang-zh .tw-mkey-dish {
+  color: #f6d7b0;
+  font-size: 13px;
+}
+
+.tw-mkey-space {
+  flex: 4.35 1 0;
+  border-radius: 19px;
+}
+
+.tw-mkey-space-dish {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #b7b3ac;
+}
+
+.tw-mkey-return {
+  flex: 1.82 1 0;
+}
+
+/* Night Lamp Subtle Gunmetal Chrome Trim */
+.tw-mech-kb-night .tw-mkey {
+  background: linear-gradient(
+    155deg,
+    #887e87 0%,
+    #4c444d 35%,
+    #252028 68%,
+    #5f5560 100%
+  );
+  box-shadow:
+    0 3px 0 #0a080d,
+    0 5px 10px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0.8px rgba(255, 224, 206, 0.34);
+}
+
+.tw-mech-kb-night .tw-mkey-dish {
+  background: radial-gradient(circle at 44% 34%, #2c262f 0%, #1c1720 62%, #110e14 100%);
+  color: #f2e5eb;
+}
+
+.tw-mech-kb-night .tw-mkey-crimson .tw-mkey-dish {
+  background: radial-gradient(circle at 42% 32%, #7e1f2d 0%, #54101b 64%, #32080f 100%);
+  color: #fbecee;
+}
+
+.tw-mech-kb-night .tw-mkey-down {
+  transform: translate3d(0, 2.8px, 0) scale(0.96);
+  box-shadow:
+    0 0.5px 0 #070509,
+    0 1.5px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* ==========================================================================
+   Screen 3: Studio Customization Workshop
+   ========================================================================== */
+
+.tw-studio-sheet {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-top: 20px;
+  padding-top: calc(20px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+.tw-studio-header {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 22px 14px;
+  border-bottom: 1px solid rgba(46, 34, 42, 0.1);
+}
+
+.tw-studio-title {
+  margin: 0;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.tw-studio-sub {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+}
+
+.tw-studio-write-btn {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: #271f25;
+  color: #faf2f6;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tw-studio-scroll {
+  position: relative;
+  z-index: 3;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 22px 12px;
+}
+
+.tw-studio-section {
+  margin-bottom: 22px;
+}
+
+.tw-studio-section-last {
+  margin-bottom: 8px;
+}
+
+.tw-studio-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.tw-studio-label {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+}
+
+.tw-studio-section-head .tw-studio-label {
+  margin-bottom: 0;
+}
+
+.tw-inline-icon {
+  margin-right: 6px;
+}
+
+.tw-segmented {
+  display: flex;
+  background: rgba(46, 34, 42, 0.09);
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.tw-seg-btn {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.tw-seg-active {
+  background: #ffffff;
+  color: #241b22;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.tw-font-specimen {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.52);
+  border: 1px solid rgba(46, 34, 42, 0.1);
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.tw-font-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -4px;
+}
+
+.tw-font-card {
+  width: calc(50% - 8px);
+  margin: 4px;
+  padding: 10px 11px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.46);
+  border: 1px solid rgba(46, 34, 42, 0.1);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.tw-font-card-active {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: #2b2229;
+}
+
+.tw-font-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tw-font-card-sample {
+  font-size: 14px;
+}
+
+.tw-font-card-en {
+  margin-top: 3px;
+  font-size: 10.5px;
+}
+
+/* Studio Ink Ribbon Swatches */
+.tw-ink-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -4px;
+}
+
+.tw-ink-swatch-btn {
+  width: calc(25% - 8px);
+  margin: 4px;
+  padding: 8px 4px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.44);
+  border: 1px solid rgba(46, 34, 42, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tw-ink-swatch-active {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: #2b2229;
+}
+
+.tw-ink-swatch-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  margin-bottom: 5px;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 2px 5px rgba(34, 22, 30, 0.25);
+}
+
+.tw-ink-swatch-name {
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.tw-paper-swatches {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.tw-paper-swatch-btn {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 2px;
+  border-radius: 10px;
+}
+
+.tw-paper-swatch-chip {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid rgba(46, 34, 42, 0.18);
+  box-shadow: 0 3px 7px rgba(46, 34, 42, 0.16);
+  margin-bottom: 5px;
+}
+
+.tw-paper-swatch-active .tw-paper-swatch-chip {
+  border-color: #261d23;
+  transform: scale(1.1);
+}
+
+.tw-paper-swatch-name {
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tw-paper-swatch-sub {
+  font-size: 9.5px;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.tw-test-keycap {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 7px;
+  background: #faf2f6;
+  color: #281f26;
+  font-size: 11.5px;
+  font-weight: 600;
+  box-shadow: 0 3px 0 rgba(56, 38, 48, 0.28), inset 0 1px 0 #ffffff;
+  transition: transform 80ms ease, box-shadow 80ms ease;
+}
+
+.tw-test-keycap-down {
+  transform: translate3d(0, 2px, 0);
+  box-shadow: 0 1px 0 rgba(56, 38, 48, 0.28);
+}
+
+.tw-sound-list {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+}
+
+.tw-sound-row {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.44);
+  border: 1px solid rgba(46, 34, 42, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  margin-bottom: 6px;
+}
+
+.tw-sound-row-active {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: #2b2229;
+}
+
+.tw-sound-row-text {
+  display: flex;
+  flex-direction: column;
+  padding-right: 10px;
+}
+
+.tw-sound-name {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tw-sound-desc {
+  margin-top: 2px;
+  font-size: 11px;
+}
+
+.tw-slider-row {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.tw-slider-label {
+  font-size: 12px;
+  margin-right: 12px;
+  white-space: nowrap;
+}
+
+.tw-range-input {
+  flex: 1 1 auto;
+  accent-color: #2c2329;
+}
+
+.tw-slider-val {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  margin-left: 10px;
+  width: 38px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tw-toggle-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.tw-toggle-row {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.44);
+  border: 1px solid rgba(46, 34, 42, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  margin-bottom: 7px;
+}
+
+.tw-toggle-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tw-toggle-sub {
+  margin-top: 2px;
+  font-size: 11px;
+}
+
+.tw-switch {
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(46, 34, 42, 0.25);
+  position: relative;
+  flex-shrink: 0;
+  margin-left: 12px;
+  transition: background-color 180ms ease;
+}
+
+.tw-switch-on {
+  background: #2b2229;
+}
+
+.tw-switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tw-switch-on .tw-switch-knob {
+  transform: translate3d(18px, 0, 0);
+}
+
+/* ==========================================================================
+   Export Card Modal
+   ========================================================================== */
+
+.tw-modal-backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 60;
+  background: rgba(10, 8, 12, 0.84);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.tw-modal-card {
+  width: 100%;
+  max-width: 390px;
+  max-height: 92%;
+  border-radius: 22px;
+  background: #1b171d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f4ebf0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.tw-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tw-export-tabs {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.tw-export-tab {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #c2b4bd;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.tw-export-tab > span {
+  margin-left: 5px;
+}
+
+.tw-export-tab-active {
+  background: #f2dfe8;
+  color: #1f171c;
+}
+
+.tw-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #cbbdc6;
+  background: rgba(255, 255, 255, 0.07);
+  flex-shrink: 0;
+}
+
+.tw-modal-preview {
+  padding: 12px 16px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  max-height: 360px;
+}
+
+.tw-live-preview-box {
+  max-height: 390px;
+}
+
+.tw-modal-img,
+.tw-live-canvas,
+.tw-modal-video {
+  max-width: 100%;
+  max-height: 340px;
+  width: auto;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  display: block;
+}
+
+.tw-modal-img {
+  user-select: auto;
+  -webkit-user-select: auto;
+}
+
+.tw-live-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 16px 6px;
+}
+
+.tw-live-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: #f4c8ab;
+  letter-spacing: 0.02em;
+}
+
+.tw-live-progress-text {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 11.5px;
+  color: #dfd2da;
+  font-variant-numeric: tabular-nums;
+}
+
+.tw-live-progress-track {
+  height: 4px;
+  margin: 0 16px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.tw-live-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff3855 0%, #f5b98e 100%);
+  transition: width 80ms linear;
+}
+
+.tw-modal-loading {
+  padding: 40px 0;
+  font-size: 13px;
+  color: #b4a6af;
+}
+
+.tw-modal-field-wrap {
+  padding: 2px 16px 6px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tw-modal-title-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.07);
+  color: #faf2f6;
+  font-size: 13px;
+  outline: none;
+}
+
+.tw-modal-title-input:focus {
+  border-color: #ff4d67;
+}
+
+.tw-modal-selectable-wrap {
+  padding: 4px 16px 8px;
+}
+
+.tw-modal-selectable-label {
+  font-size: 11px;
+  color: #9f909a;
+  margin-bottom: 4px;
+}
+
+.tw-modal-selectable-text {
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 11.5px;
+  color: #e4d8df;
+  max-height: 68px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.tw-modal-status {
+  margin: 0 16px 8px;
+  font-size: 12px;
+  color: #f4c8ab;
+  text-align: center;
+}
+
+.tw-modal-actions {
+  display: flex;
+  flex-direction: row;
+  padding: 8px 16px 16px;
+}
+
+.tw-modal-actions > * + * {
+  margin-left: 10px;
+}
+
+.tw-modal-btn-primary,
+.tw-modal-btn-secondary,
+.tw-modal-btn-xhs {
+  flex: 1 1 0;
+  height: 42px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.tw-modal-btn-primary > span,
+.tw-modal-btn-secondary > span,
+.tw-modal-btn-xhs > span {
+  margin-left: 6px;
+}
+
+.tw-modal-btn-primary {
+  background: #f0dde6;
+  color: #21191f;
+}
+
+.tw-modal-btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f3e8ee;
+}
+
+.tw-modal-btn-xhs {
+  background: linear-gradient(180deg, #ff3855 0%, #ff2442 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(255, 36, 66, 0.35);
+}
+
+.tw-modal-btn-full {
+  flex: 1 1 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .striker-punch,
+  .impact-flash,
+  .tw-char-fresh,
+  .tw-flashlight-ignite .tw-flashlight-svg {
+    animation: none !important;
+  }
+  .tw-platen-feed,
+  .tw-paper-card,
+  .tw-flashlight-stage {
+    transition: none !important;
+  }
+}

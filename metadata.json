@@ -1,0 +1,6 @@
+{
+  "name": "BOX 机械打字机",
+  "description": "拟物 3D 机械打字机笔记工具，还原导轨滑块、金属撞针、暗夜台灯光束、同步打字音效与多款中英文字体。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
